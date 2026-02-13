@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra historia ❤️</title>
+
+<style>
+/* Fondo y fuente */
+body {
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tarjeta central */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  z-index: 2;
+  animation: aparecer 1.5s ease;
+  max-width: 90vw;
+}
+
+/* Titulos y contador */
+h1 {
+  color: #e91e63;
+  font-size: 1.6em;
+  margin: 0;
+}
+
+#contador {
+  font-size: 1em;
+  margin-top: 15px;
+  color: #444;
+}
+
+/* Botón */
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: #e91e63;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Slideshow */
+.slideshow {
+  width: 90%;
+  max-width: 320px;
+  margin: 15px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.slideshow img {
+  width: 100%;
+  border-radius: 20px;
+  transition: transform 1s ease, opacity 1s ease;
+  opacity: 1;
+}
+
+/* Animaciones */
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: red;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💖 Christopher & amelia 💖</h1>
+  <p>Nos hicimos novios el <b>2 de febrero de 2025</b></p>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+    <img id="slide" src="foto1.jpg" alt="Foto">
+  </div>
+
+  <div id="contador">Cargando...</div>
+
+  <!-- Botón iniciar música -->
+  <button id="btn" onclick="iniciar()">▶ Reproducir música</button>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+/* Contador */
+function actualizarContador() {
+  const inicio = new Date("2025-02-02T00:00:00");
+  const ahora = new Date();
+  const diff = ahora - inicio;
+
+  const dias = Math.floor(diff / (1000*60*60*24));
+  const horas = Math.floor((diff / (1000*60*60)) % 24);
+  const minutos = Math.floor((diff / (1000*60)) % 60);
+  const segundos = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    `❤️ ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos ❤️`;
+}
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+/* Música con fade */
+function iniciar() {
+  const audio = document.getElementById("musica");
+  audio.volume = 0;
+  audio.play();
+
+  document.getElementById("btn").style.display = "none";
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 1) {
+      vol += 0.03;
+      audio.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+/* Corazones flotando */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+/* Slideshow aleatorio con zoom */
+const fotos = ["foto1.jpg", "foto2.jpg", "foto3.jpg"];
+const slideImg = document.getElementById("slide");
+
+function cambiarFoto() {
+  let nueva;
+  do {
+    nueva = fotos[Math.floor(Math.random() * fotos.length)];
+  } while (nueva === slideImg.src.split("/").pop());
+
+  slideImg.style.transform = "scale(1.2)";
+  slideImg.style.opacity = 0;
+
+  setTimeout(() => {
+    slideImg.src = nueva;
+    slideImg.style.transform = "scale(1)";
+    slideImg.style.opacity = 1;
+  }, 500);
+}
+
+setInterval(cambiarFoto, 3000);
+</script>
+
+</body>
+</html>
